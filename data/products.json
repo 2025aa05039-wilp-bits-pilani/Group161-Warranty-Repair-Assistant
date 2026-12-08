@@ -1,0 +1,20 @@
+[
+  {
+    "serial": "LAP1001",
+    "product": "Sample Laptop A",
+    "purchase_date": "2026-04-10",
+    "warranty_months": 12
+  },
+  {
+    "serial": "LAP1002",
+    "product": "Sample Laptop B",
+    "purchase_date": "2024-01-15",
+    "warranty_months": 12
+  },
+  {
+    "serial": "MOB2001",
+    "product": "Sample Mobile A",
+    "purchase_date": "2026-09-01",
+    "warranty_months": 24
+  }
+]

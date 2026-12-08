@@ -1,0 +1,20 @@
+[
+  {
+    "id": "SLOT1",
+    "date": "2026-12-12",
+    "time": "10:00 AM\u201312:00 PM",
+    "available": 2
+  },
+  {
+    "id": "SLOT2",
+    "date": "2026-12-13",
+    "time": "02:00 PM\u201304:00 PM",
+    "available": 1
+  },
+  {
+    "id": "SLOT3",
+    "date": "2026-12-15",
+    "time": "11:00 AM\u201301:00 PM",
+    "available": 0
+  }
+]
