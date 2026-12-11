@@ -2,3 +2,22 @@
 __pycache__/
 .pytest_cache/
 .env
+.idea/
+.DS_Store
+.local-run/
+.local-data/
+
+# Generated artifacts and submission documents belong outside this repository.
+/docs/
+/evidence/
+/submission/
+/artifacts/
+/exports/
+/dist/
+/build/
+*.doc
+*.docx
+*.pdf
+*.ppt
+*.pptx
+*.zip

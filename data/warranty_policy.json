@@ -1,4 +1,11 @@
 {
+  "policy_id": "GROUP161-SYNTHETIC-V1",
   "default_warranty_months": 12,
-  "note": "Synthetic demonstration policy only. Real coverage may depend on exclusions and manufacturer terms."
+  "expiry_inclusive": true,
+  "allow_out_of_warranty_pickup": true,
+  "coverage_description": "This synthetic policy checks time eligibility for assessment of manufacturing defects. Accidental, liquid and cosmetic damage are excluded. Being within the warranty period does not guarantee a free repair; inspection is required.",
+  "out_of_warranty_description": "An expired product may have a mock pickup for paid assessment. No price is invented, no payment is collected, and any repair charge would require separate approval outside this demo.",
+  "purchase_date_rule": "A user-supplied invoice date must match the synthetic product record. Future or invalid purchase records cannot be booked.",
+  "duration_rule": "Use the product's integer warranty_months, or the default if absent; supported range is 1 through 120 months. Clamp month-end anniversaries to the final day of the expiry month.",
+  "note": "Synthetic demonstration policy only; not a real manufacturer policy."
 }
