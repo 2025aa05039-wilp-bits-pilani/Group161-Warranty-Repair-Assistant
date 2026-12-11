@@ -19,8 +19,11 @@ REQUIRED_FILES = (
     "repairdesk/__init__.py", "repairdesk/ui.py", "repairdesk/dialogue.py",
     "repairdesk/nlu.py", "repairdesk/services.py", "repairdesk/storage.py",
     "repairdesk/paths.py",
+    "data/products.json", "data/warranty_policy.json", "data/pickup_slots.json",
+    "scripts/local_server.py", "scripts/check_startup.py", "scripts/evaluate.py",
+    "scripts/package_app.py", "scripts/_artifacts.py", ".github/workflows/checks.yml",
 )
-SOURCE_DIRECTORIES = ("repairdesk", "assets", "data", "tests", "scripts", ".streamlit")
+SOURCE_DIRECTORIES = ("repairdesk", "assets", "data", "tests", "scripts", ".streamlit", ".github")
 EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", ".git", ".venv", ".idea", ".local-run", ".local-data"}
 EXCLUDED_SUFFIXES = {".pyc", ".doc", ".docx", ".pdf", ".ppt", ".pptx", ".odt", ".zip", ".sqlite3"}
 
@@ -51,14 +54,14 @@ def main(output_dir=None):
     manifest = {
         "description": "RepairDesk application source. Generated reports, runtime data and submission documents are excluded.",
         "files": [
-            {"path": str(path.relative_to(ROOT)), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
+            {"path": path.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
             for path in files
         ],
     }
     archive = destination / "RepairDesk-App.zip"
     with ZipFile(archive, "w", ZIP_DEFLATED) as bundle:
         for path in files:
-            bundle.write(path, str(Path("RepairDesk") / path.relative_to(ROOT)))
+            bundle.write(path, "RepairDesk/" + path.relative_to(ROOT).as_posix())
         bundle.writestr("RepairDesk/source-manifest.json", json.dumps(manifest, indent=2) + "\n")
     with ZipFile(archive) as bundle:
         if bundle.testzip() is not None:

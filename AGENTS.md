@@ -18,6 +18,9 @@ These rules reflect the user's preferences and apply to future features and fixe
   databases and must not reset the running application's data.
 - For a feature, change the relevant module, add meaningful tests for its behavior
   and update the operational README when needed. Keep scope focused.
-- Run appropriate checks with `.venv/bin/python`. The main local server is managed
+- Keep paths, dependencies and server management compatible with Windows, macOS
+  and Linux, including VMs. Do not hardcode personal machine paths.
+- Run checks with the project's virtual-environment Python (`.venv/bin/python`
+  on macOS/Linux; `.venv\Scripts\python.exe` on Windows). The main local server is managed
   by `scripts/local_server.py`; restart it after Python changes, and verify startup.
 - Keep work local unless the user requests publication, commits or deployment.

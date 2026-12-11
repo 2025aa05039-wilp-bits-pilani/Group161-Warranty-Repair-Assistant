@@ -1,0 +1,44 @@
+name: Application checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Python 3.12 on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Check dependency compatibility
+        run: python -m pip check
+      - name: Run tests and conversation scenarios
+        run: python scripts/evaluate.py
+      - name: Check real server startup
+        run: python scripts/check_startup.py
+      - name: Exercise managed server lifecycle
+        run: |
+          python scripts/local_server.py start
+          python scripts/local_server.py status
+      - name: Stop managed server
+        if: always()
+        run: python scripts/local_server.py stop
+      - name: Check source packaging
+        run: python scripts/package_app.py
